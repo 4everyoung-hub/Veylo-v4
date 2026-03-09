@@ -1,0 +1,15 @@
+ПОДРОБНЫЙ ГАЙД — В БРАУЗЕРЕ ЧЕРЕЗ FIREBASE + CLOUD SHELL
+
+1. Создай проект в Firebase Console.
+2. Включи Authentication -> Sign-in method -> Email/Password.
+3. Создай Firestore Database.
+4. Если нужны аватарки/обои/GIF — подключи Storage. Для Storage после 03.02.2026 нужен Blaze.
+5. Добавь Web App в проекте Firebase и скопируй config.
+6. Открой public/firebase-config.js и вставь свои значения.
+7. Открой Cloud Shell из Firebase/Google Cloud в браузере.
+8. Загрузи туда все файлы проекта.
+9. Выполни:
+   firebase login
+   firebase use --add
+   firebase deploy
+10. Готово. Hosting даст ссылку на сайт.

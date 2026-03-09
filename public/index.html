@@ -1,0 +1,138 @@
+<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Veylo Firebase</title>
+  <link rel="stylesheet" href="./styles.css" />
+</head>
+<body class="theme-обычная">
+  <div id="app" class="app hidden">
+    <aside class="sidebar">
+      <div class="brand">Veylo</div>
+      <div class="top-user" id="topUserCard">
+        <button class="top-user-avatar" id="globalAvatarBtn" type="button" title="Открыть профиль">
+          <img id="globalAvatarImg" alt="avatar" />
+          <span id="globalAvatarFallback">👤</span>
+        </button>
+        <div class="top-user-meta">
+          <div class="top-user-name" id="topUserName">Пользователь</div>
+          <div class="top-user-username" id="topUserUsername">@username</div>
+        </div>
+      </div>
+      <div class="search-wrap">
+        <input id="userSearch" class="search" type="text" placeholder="Поиск по username или названию чата" autocomplete="off" />
+        <div id="searchResults" class="search-results hidden"></div>
+      </div>
+      <div class="section-title">Чаты</div>
+      <div id="chatList" class="chat-list"></div>
+      <div class="sidebar-footer">
+        <button class="ghost-btn" id="openSettingsBtn" type="button">Настройки</button>
+        <button class="danger-btn" id="logoutBtn" type="button">Выйти</button>
+      </div>
+    </aside>
+
+    <main class="main">
+      <div id="emptyState" class="empty-state">
+        <div class="empty-title">Выбери чат</div>
+        <div class="empty-subtitle">Найди пользователя по username и начни переписку.</div>
+      </div>
+
+      <section id="chatScreen" class="chat-screen hidden">
+        <header class="chat-header">
+          <button class="chat-user" id="chatProfileBtn" type="button">
+            <div class="chat-user-avatar"><img id="chatHeaderAvatar" alt="avatar" /><span id="chatHeaderAvatarFallback">👤</span></div>
+            <div class="chat-user-meta">
+              <div class="chat-user-name" id="chatHeaderName">Имя</div>
+              <div class="chat-user-username" id="chatHeaderUsername">@username</div>
+            </div>
+          </button>
+        </header>
+        <div id="messagesWrap" class="messages-wrap">
+          <div id="messages" class="messages"></div>
+        </div>
+        <form id="messageForm" class="composer">
+          <input id="messageInput" class="composer-input" type="text" placeholder="Сообщение..." autocomplete="off" />
+          <button class="send-btn" type="submit">Отправить</button>
+        </form>
+      </section>
+    </main>
+  </div>
+
+  <div id="authScreen" class="auth-screen">
+    <div class="auth-card">
+      <div class="auth-brand">Veylo</div>
+      <div class="tabs">
+        <button class="tab active" id="tabLogin" type="button">Вход</button>
+        <button class="tab" id="tabRegister" type="button">Регистрация</button>
+      </div>
+      <div id="authError" class="auth-error hidden"></div>
+
+      <form id="loginForm" class="auth-form">
+        <input id="loginEmail" class="auth-input" type="email" placeholder="Email" required />
+        <div class="password-wrap">
+          <input id="loginPassword" class="auth-input" type="password" placeholder="Пароль" required />
+          <button class="eye-btn" type="button" data-eye-for="loginPassword">👁</button>
+        </div>
+        <button class="primary-btn" type="submit">Войти</button>
+      </form>
+
+      <form id="registerForm" class="auth-form hidden">
+        <input id="registerEmail" class="auth-input" type="email" placeholder="Email" required />
+        <input id="registerUsername" class="auth-input" type="text" placeholder="Username (без @)" required />
+        <input id="registerNickname" class="auth-input" type="text" placeholder="Nickname" required />
+        <div class="password-wrap">
+          <input id="registerPassword" class="auth-input" type="password" placeholder="Пароль" required />
+          <button class="eye-btn" type="button" data-eye-for="registerPassword">👁</button>
+        </div>
+        <button class="primary-btn" type="submit">Зарегистрироваться</button>
+      </form>
+    </div>
+  </div>
+
+  <div id="profileModal" class="modal hidden">
+    <div class="modal-backdrop" data-close-modal="profileModal"></div>
+    <div class="modal-card profile-card">
+      <button class="modal-close" type="button" data-close-modal="profileModal">✕</button>
+      <div id="profileBg" class="profile-bg"></div>
+      <div class="profile-avatar big"><img id="profileAvatarImg" alt="avatar" /><span id="profileAvatarFallback">👤</span></div>
+      <div class="profile-name" id="profileName">Имя</div>
+      <div class="profile-username" id="profileUsername">@username</div>
+      <div class="profile-actions owner-only" id="profileOwnerActions">
+        <label class="upload-btn">Сменить аватар<input id="avatarInput" type="file" accept="image/*,image/gif" hidden /></label>
+        <label class="upload-btn">Фон профиля<input id="profileBgInput" type="file" accept="image/*,image/gif" hidden /></label>
+      </div>
+    </div>
+  </div>
+
+  <div id="settingsModal" class="modal hidden">
+    <div class="modal-backdrop" data-close-modal="settingsModal"></div>
+    <div class="modal-card settings-card">
+      <button class="modal-close" type="button" data-close-modal="settingsModal">✕</button>
+      <div class="settings-title">Настройки</div>
+      <div class="settings-grid">
+        <div>
+          <div class="settings-label">Тема</div>
+          <select id="themeSelect" class="select">
+            <option value="обычная">Обычная</option>
+            <option value="темная">Темная</option>
+            <option value="светлая">Светлая</option>
+            <option value="алая">Алая</option>
+          </select>
+        </div>
+        <div>
+          <div class="settings-label">Фон списка чатов</div>
+          <label class="upload-btn wide">Выбрать<input id="chatListBgInput" type="file" accept="image/*,image/gif" hidden /></label>
+        </div>
+        <div>
+          <div class="settings-label">Обои чата</div>
+          <label class="upload-btn wide">Выбрать<input id="chatWallpaperInput" type="file" accept="image/*,image/gif" hidden /></label>
+        </div>
+      </div>
+      <div class="settings-note">Для аватарок, фонов и GIF нужен Firebase Storage. С февраля 2026 для Storage требуется план Blaze.</div>
+    </div>
+  </div>
+
+  <script type="module" src="./app.js"></script>
+</body>
+</html>
